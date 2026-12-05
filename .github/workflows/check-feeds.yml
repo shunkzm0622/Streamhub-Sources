@@ -1,0 +1,40 @@
+name: Check Streamhub sources
+
+on:
+  schedule:
+    - cron: '0 17 * * 0' # Monday 00:00 in Vietnam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: streamhub-source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: shunkzm0622/Streamhub
+          ref: main
+          path: upstream-streamhub
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check sources and prepare a candidate catalog
+        run: scripts/check-feeds.sh upstream-streamhub output
+      - name: Save the check report and candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamhub-source-check
+          path: output/
+          if-no-files-found: error
