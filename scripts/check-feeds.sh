@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
 source_repo=$(cd "${1:?Provide a Streamhub checkout}" && pwd)
 output_dir="${2:-output}"
 mkdir -p "$output_dir"
@@ -10,6 +11,9 @@ trap 'rm -rf "$work_dir"' EXIT
 
 cp "$source_repo"/{index.html,feeds.json,channels.json,iptv_channels_grouped.json} "$work_dir/"
 cp -R "$source_repo/scripts" "$work_dir/"
+if [[ -f "$output_dir/iptv_channels_grouped.json" ]]; then
+  node "$script_dir/seed-catalog.cjs" "$work_dir/iptv_channels_grouped.json" "$output_dir/iptv_channels_grouped.json"
+fi
 if [[ -f "$output_dir/source-checks.json" ]]; then
   cp "$output_dir/source-checks.json" "$work_dir/"
 elif [[ -f "$source_repo/source-checks.json" ]]; then
@@ -34,9 +38,10 @@ while IFS=$'\t' read -r name url mode; do
   fi
 done < feeds.tsv
 
+node scripts/group-catalog.cjs
 cp iptv_channels_grouped.json "$output_dir/"
 if [[ -f source-checks.json ]]; then cp source-checks.json "$output_dir/"; fi
 printf '\nSố nguồn lỗi: %s.\n' "$failures" >> "$report"
 cat "$report"
 if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
-if [[ "$failures" -gt 0 ]]; then exit 1; fi
+if [[ "$failures" -gt 0 ]]; then exit 2; fi

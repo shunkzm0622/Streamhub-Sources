@@ -1,1 +1,4 @@
-/output/
+/output/*
+!/output/iptv_channels_grouped.json
+!/output/source-checks.json
+/upstream-streamhub/

@@ -1,12 +1,17 @@
-name: Check Streamhub sources
+name: Update Streamhub source catalog
 
 on:
   schedule:
     - cron: '0 17 * * 0' # Monday 00:00 in Vietnam
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/check-feeds.yml
+      - scripts/**
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: streamhub-source-check
@@ -19,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
       - uses: actions/checkout@v4
         with:
           repository: shunkzm0622/Streamhub
@@ -29,12 +34,33 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check sources and prepare a candidate catalog
-        run: scripts/check-feeds.sh upstream-streamhub output
-      - name: Save the check report and candidate
+      - name: Check sources and update JSON
+        id: check-feeds
+        continue-on-error: true
+        run: |
+          status=0
+          scripts/check-feeds.sh upstream-streamhub output || status=$?
+          if [[ "$status" == 0 || "$status" == 2 ]]; then echo "catalog_ready=true" >> "$GITHUB_OUTPUT"; fi
+          exit "$status"
+      - name: Commit JSON changes
+        if: ${{ steps.check-feeds.outputs.catalog_ready == 'true' }}
+        run: |
+          set -euo pipefail
+          jq -e 'type == "array" and length > 0 and all(.[]; (.servers | length) > 0)' output/iptv_channels_grouped.json >/dev/null
+          git add -- output/iptv_channels_grouped.json
+          if [[ -f output/source-checks.json ]]; then git add -- output/source-checks.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Streamhub source catalog'
+          git push origin HEAD:main
+      - name: Save the check report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: streamhub-source-check
-          path: output/
+          path: output/report.md
           if-no-files-found: error
+      - name: Report sources that failed
+        if: steps.check-feeds.outcome == 'failure'
+        run: exit 1
