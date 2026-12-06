@@ -1,15 +1,15 @@
 {
   "https://iptv-org.github.io/iptv/categories/sports.m3u": {
-    "fingerprint": "e92ee4144ec2e967af50ef0bb06be43c95fe60dc392e973ef4fbb7f351973ef8",
-    "changedAt": "2026-12-05T16:21:59.423Z"
+    "fingerprint": "c5f0a63a562fc726be097edf555982ff1fcb5b349355d910f39e4f49a3b70fda",
+    "changedAt": "2026-12-06T23:07:27.386Z"
   },
   "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json": {
-    "fingerprint": "efb939c54a9eb32c0e8c840f41e319c264ad50de2d359f306957466a5d3061d2",
-    "changedAt": "2026-12-05T16:21:57.902Z"
+    "fingerprint": "097cb488d881491cfefdac271f9c17c80ee1afda894c5455ed02d996a3571b02",
+    "changedAt": "2026-12-06T23:07:25.986Z"
   },
   "https://thtt.pages.dev/tttt.m3u": {
-    "fingerprint": "80ce55f8f40373270c3612b30a714bc57aefc2b057afe547fc56cfc2c59b355e",
-    "changedAt": "2026-12-05T16:21:58.091Z"
+    "fingerprint": "cb78e7a5f18f48ef07dc3186f224223fca0b4f9f0c3b2190bec2dc1927b8c1e3",
+    "changedAt": "2026-12-06T23:07:26.188Z"
   },
   "https://tanphat-qt-tv.tanphat-laser.workers.dev/": {
     "fingerprint": "f664c2d9192680a08f0a976c6d412489402ccce1a5f1497b8c66d225515ee201",
@@ -40,7 +40,11 @@
     "changedAt": "2026-12-05T16:22:00.210Z"
   },
   "https://vmttv.dpdns.org/tv360/?id=vtv10": {
-    "fingerprint": "26f04b89dd7e49d0c191fea787f1eb454166f74dbbda53a23b8fbd085417d5e9",
-    "changedAt": "2026-12-05T16:22:06.132Z"
+    "fingerprint": "c75191b4838dd601c224a8853649ed78d6b22e574724d107ceda4f95bbdf7dce",
+    "changedAt": "2026-12-06T23:07:30.135Z"
+  },
+  "https://v3-cinemeta.strem.io/manifest.json": {
+    "fingerprint": "85dc47fd0e3f8e2488dcc0804fdbfb7cb17f580ccedf968b85928d6552011b2b",
+    "changedAt": "2026-12-06T23:07:30.293Z"
   }
 }
